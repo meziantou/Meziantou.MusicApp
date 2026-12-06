@@ -3,8 +3,8 @@
   <ItemGroup>
     <PackageReference Include="Meziantou.Extensions.Logging.InMemory" Version="2.0.11" />
     <PackageReference Include="Meziantou.Extensions.Logging.Xunit.v3" Version="3.0.13" />
-    <PackageReference Include="Meziantou.Framework.InlineSnapshotTesting" Version="6.0.28" />
-    <PackageReference Include="Meziantou.Framework.TemporaryDirectory" Version="3.0.19" />
+    <PackageReference Include="Meziantou.Framework.InlineSnapshotTesting" Version="6.0.29" />
+    <PackageReference Include="Meziantou.Framework.TemporaryDirectory" Version="3.0.20" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
   </ItemGroup>
 
