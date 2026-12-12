@@ -67,6 +67,7 @@ public class RestApiIntegrationTests
             .Validate(response, """
                 StatusCode: 200 (OK)
                 Headers:
+                  Vary: Accept-Encoding
                   Cache-Control: no-cache,no-store,must-revalidate
                 Content:
                   Headers:
@@ -98,6 +99,7 @@ public class RestApiIntegrationTests
             .Validate(response, """
                 StatusCode: 200 (OK)
                 Headers:
+                  Vary: Accept-Encoding
                   Cache-Control: no-cache,no-store,must-revalidate
                 Content:
                   Headers:
@@ -144,6 +146,7 @@ public class RestApiIntegrationTests
         InlineSnapshot.Validate(response, """
             StatusCode: 200 (OK)
             Headers:
+              Vary: Accept-Encoding
               Cache-Control: no-cache,no-store,must-revalidate
             Content:
               Headers:
@@ -177,6 +180,7 @@ public class RestApiIntegrationTests
             .Validate(response, """
                 StatusCode: 200 (OK)
                 Headers:
+                  Vary: Accept-Encoding
                   Cache-Control: no-cache,no-store,must-revalidate
                 Content:
                   Headers:
@@ -203,6 +207,7 @@ public class RestApiIntegrationTests
             Headers:
               Cache-Control: no-store, no-cache
               Pragma: no-cache
+              Vary: Accept-Encoding
             Content:
               Headers:
                 Expires: Thu, 01 Jan 1970 00:00:00 GMT
@@ -242,6 +247,7 @@ public class RestApiIntegrationTests
         InlineSnapshot.Validate(response, """
             StatusCode: 200 (OK)
             Headers:
+              Vary: Accept-Encoding
               Cache-Control: no-cache,no-store,must-revalidate
             Content:
               Headers:
@@ -266,6 +272,7 @@ public class RestApiIntegrationTests
         InlineSnapshot.Validate(response, """
             StatusCode: 200 (OK)
             Headers:
+              Vary: Accept-Encoding
               Cache-Control: no-cache,no-store,must-revalidate
             Content:
               Headers:
@@ -288,6 +295,7 @@ public class RestApiIntegrationTests
         InlineSnapshot.Validate(response, """
             StatusCode: 200 (OK)
             Headers:
+              Vary: Accept-Encoding
               Cache-Control: no-cache,no-store,must-revalidate
             Content:
               Headers:
@@ -308,6 +316,7 @@ public class RestApiIntegrationTests
         InlineSnapshot.Validate(response, """
             StatusCode: 404 (NotFound)
             Headers:
+              Vary: Accept-Encoding
               Cache-Control: no-cache,no-store,must-revalidate
             Content:
               Headers:

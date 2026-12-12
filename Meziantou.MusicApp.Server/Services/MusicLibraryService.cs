@@ -712,7 +712,7 @@ public sealed class MusicLibraryService(ILogger<MusicLibraryService> logger, IOp
             foreach (var line in lines)
             {
                 var trimmedLine = line.Trim();
-                if (string.IsNullOrEmpty(trimmedLine) || trimmedLine.StartsWith('#'))
+                if (string.IsNullOrEmpty(trimmedLine) || trimmedLine.StartsWith('#', StringComparison.Ordinal))
                     continue;
 
                 FullPath songPath;

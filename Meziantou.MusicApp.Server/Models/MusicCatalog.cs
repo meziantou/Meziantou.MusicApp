@@ -841,7 +841,7 @@ public sealed class MusicCatalog
             if (string.IsNullOrWhiteSpace(line))
                 continue;
 
-            if (line.StartsWith('[') && line.Contains(':', StringComparison.Ordinal))
+            if (line.StartsWith('[', StringComparison.Ordinal) && line.Contains(':', StringComparison.Ordinal))
             {
                 var closingBracket = line.IndexOf(']', StringComparison.Ordinal);
                 if (closingBracket > 0)

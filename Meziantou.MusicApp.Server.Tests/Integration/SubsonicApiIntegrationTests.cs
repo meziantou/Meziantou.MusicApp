@@ -18,6 +18,7 @@ public class SubsonicApiIntegrationTests
         InlineSnapshot.Validate(response, """
             StatusCode: 200 (OK)
             Headers:
+              Vary: Accept-Encoding
               Cache-Control: no-cache,no-store,must-revalidate
             Content:
               Headers:
@@ -34,6 +35,7 @@ public class SubsonicApiIntegrationTests
         InlineSnapshot.Validate(response, """
             StatusCode: 200 (OK)
             Headers:
+              Vary: Accept-Encoding
               Cache-Control: no-cache,no-store,must-revalidate
             Content:
               Headers:
@@ -62,6 +64,7 @@ public class SubsonicApiIntegrationTests
         InlineSnapshot.Validate(response, """
             StatusCode: 200 (OK)
             Headers:
+              Vary: Accept-Encoding
               Cache-Control: no-cache,no-store,must-revalidate
             Content:
               Headers:
@@ -710,6 +713,7 @@ public class SubsonicApiIntegrationTests
         InlineSnapshot.Validate(response, """
             StatusCode: 200 (OK)
             Headers:
+              Vary: Accept-Encoding
               Cache-Control: no-cache,no-store,must-revalidate
             Content:
               Headers:
@@ -805,6 +809,7 @@ public class SubsonicApiIntegrationTests
         InlineSnapshot.Validate(response, """
             StatusCode: 200 (OK)
             Headers:
+              Vary: Accept-Encoding
               Cache-Control: no-cache,no-store,must-revalidate
             Content:
               Headers:
