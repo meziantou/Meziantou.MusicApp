@@ -132,7 +132,7 @@ jobs:
           ditto -c -k --sequesterRsrc --keepParent "$PACKAGE_DIR" "dist/$ARCHIVE_NAME-$RELEASE_TAG.zip"
 
       - name: Upload workflow artifact
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ env.ARCHIVE_NAME }}-${{ env.RELEASE_TAG }}
           path: Meziantou.MusicApp.MacPlayer/dist/*
