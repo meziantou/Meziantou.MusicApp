@@ -52,4 +52,6 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: 67153cc74361d5bdf8f64339c6ba9aaa
-          command: deploy --config Meziantou.MusicApp.WebPlayer/wrangler.jsonc
+          # Use the wrangler version installed by npm ci
+          workingDirectory: Meziantou.MusicApp.WebPlayer
+          command: deploy
