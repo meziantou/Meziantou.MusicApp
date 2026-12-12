@@ -125,7 +125,7 @@ To test the built site locally:
 ```bash
 npm ci
 npm run build
-npx wrangler dev
+npm run wrangler -- dev
 ```
 
 Every push to `main` that changes the web player is deployed by the [Deploy web player workflow](../.github/workflows/web-player-deploy.yml). It requires the `CLOUDFLARE_API_TOKEN` repository secret, a Cloudflare API token created from the "Edit Cloudflare Workers" template, with access to the `meziantou.net` zone.
