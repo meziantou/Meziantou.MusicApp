@@ -110,3 +110,22 @@ In the future, I want to support more backend servers like Subsonic, Airsonic, s
 - Virtual scrolling for large playlists
 - Efficient IndexedDB caching
 - Optimized asset loading
+
+## Hosting
+
+The web player is available at <https://music-player.meziantou.net> and hosted on [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/).
+
+[Open the Worker in the Cloudflare dashboard](https://dash.cloudflare.com/67153cc74361d5bdf8f64339c6ba9aaa/workers/services/view/meziantou-music-player/production)
+
+- `wrangler.jsonc`: Cloudflare configuration
+- `public/_headers`: HTTP response headers
+
+To test the built site locally:
+
+```bash
+npm ci
+npm run build
+npx wrangler dev
+```
+
+Every push to `main` that changes the web player is deployed by the [Deploy web player workflow](../.github/workflows/web-player-deploy.yml). It requires the `CLOUDFLARE_API_TOKEN` repository secret, a Cloudflare API token created from the "Edit Cloudflare Workers" template, with access to the `meziantou.net` zone.
