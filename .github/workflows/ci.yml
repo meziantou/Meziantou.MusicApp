@@ -32,7 +32,7 @@ jobs:
         working-directory: Meziantou.MusicApp.Server
         run: docker push localhost:5000/meziantou-music-app-server-base:latest
       - name: Log in to Docker
-        uses: docker/login-action@v4.6.0
+        uses: docker/login-action@v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -90,7 +90,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.0.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version: 26
           cache: 'npm'
@@ -111,17 +111,17 @@ jobs:
           VITE_COMMIT_HASH: ${{ github.sha }}
 
       - name: Log in to Docker
-        uses: docker/login-action@v4.6.0
+        uses: docker/login-action@v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Docker Buildx
-        uses: docker/setup-buildx-action@v4.3.0
+        uses: docker/setup-buildx-action@v4.4.1
 
       - name: Build and push web player image
-        uses: docker/build-push-action@v7.3.0
+        uses: docker/build-push-action@v7.4.0
         with:
           context: Meziantou.MusicApp.WebPlayer
           file: Meziantou.MusicApp.WebPlayer/Dockerfile
