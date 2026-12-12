@@ -16,6 +16,9 @@ concurrency:
   group: web-player-deploy
   cancel-in-progress: false
 
+env:
+  DO_NOT_TRACK: 1
+
 jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
