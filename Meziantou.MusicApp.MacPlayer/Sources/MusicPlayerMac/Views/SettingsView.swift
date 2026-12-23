@@ -1,4 +1,6 @@
+import AppKit
 import MusicPlayerCore
+import ServiceManagement
 import SwiftUI
 
 struct SettingsView: View {
@@ -17,10 +19,14 @@ struct SettingsView: View {
     @State private var isCleaningCache = false
     @State private var isDiagnosticsPresented = false
     @State private var isSaving = false
+    @State private var opensAtLogin = false
+    @State private var loginItemStatus = SMAppService.Status.notRegistered
+    @State private var loginItemError: String?
 
     var body: some View {
         Form {
             serverSection
+            startupSection
             qualitySection
             interfaceSection
             playbackSection
@@ -36,13 +42,18 @@ struct SettingsView: View {
                 Spacer()
                 Button("Revert") {
                     draft = model.settings
+                    resetLoginItem()
                 }
                 .disabled(!hasChanges)
                 Button("Save") {
                     Task {
                         isSaving = true
-                        await model.updateSettings(draft)
-                        draft = model.settings
+                        saveLoginItem()
+                        if draft != model.settings {
+                            await model.updateSettings(draft)
+                            draft = model.settings
+                        }
+
                         isSaving = false
                     }
                 }
@@ -55,6 +66,11 @@ struct SettingsView: View {
         .onAppear {
             draft = model.settings
             connectionStatus = .idle
+            resetLoginItem()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            // The login item may have been changed in System Settings
+            refreshLoginItemStatus()
         }
         .task(id: "\(model.isOnline):\(model.settings.serverUrl)") {
             while !Task.isCancelled {
@@ -68,7 +84,11 @@ struct SettingsView: View {
     }
 
     private var hasChanges: Bool {
-        draft != model.settings
+        draft != model.settings || hasLoginItemChange
+    }
+
+    private var hasLoginItemChange: Bool {
+        opensAtLogin != (loginItemStatus == .enabled)
     }
 
     // MARK: Sections
@@ -101,6 +121,30 @@ struct SettingsView: View {
                 case .idle, .testing:
                     EmptyView()
                 }
+            }
+        }
+    }
+
+    private var startupSection: some View {
+        Section("Startup") {
+            Toggle(isOn: $opensAtLogin) {
+                Text("Open at Login")
+                Text(LoginItem.isSupported ? "Start the app automatically when you log in to your Mac" : "Only available when running the application bundle")
+            }
+            .disabled(!LoginItem.isSupported)
+
+            if loginItemStatus == .requiresApproval {
+                HStack {
+                    Label("Turned off in System Settings. Allow Meziantou Music in Login Items to open it at login.", systemImage: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                    Spacer()
+                    Button("Open System Settings…") {
+                        LoginItem.openSystemSettings()
+                    }
+                }
+            } else if let loginItemError {
+                Label(loginItemError, systemImage: "xmark.circle.fill")
+                    .foregroundStyle(.red)
             }
         }
     }
@@ -263,6 +307,40 @@ struct SettingsView: View {
         }
 
         return DateParsing.parse(value)?.formatted(date: .abbreviated, time: .shortened) ?? value
+    }
+
+    // MARK: Login item
+
+    private func resetLoginItem() {
+        loginItemStatus = LoginItem.status
+        opensAtLogin = loginItemStatus == .enabled
+        loginItemError = nil
+    }
+
+    /// Reads the system state again, keeping a change that is not saved yet.
+    private func refreshLoginItemStatus() {
+        let hadChange = hasLoginItemChange
+        loginItemStatus = LoginItem.status
+        if !hadChange {
+            opensAtLogin = loginItemStatus == .enabled
+        }
+    }
+
+    private func saveLoginItem() {
+        guard hasLoginItemChange else {
+            return
+        }
+
+        var errorMessage: String?
+        do {
+            try LoginItem.setEnabled(opensAtLogin)
+        } catch {
+            errorMessage = "Unable to change the login item: \(error.localizedDescription)"
+        }
+
+        // Show the actual state, which may differ from the requested one when macOS requires an approval
+        resetLoginItem()
+        loginItemError = errorMessage
     }
 
     private func triggerScan(force: Bool) {
