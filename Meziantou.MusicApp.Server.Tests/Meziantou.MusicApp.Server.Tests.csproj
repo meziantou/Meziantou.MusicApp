@@ -5,7 +5,7 @@
     <PackageReference Include="Meziantou.Extensions.Logging.Xunit.v3" Version="3.0.14" />
     <PackageReference Include="Meziantou.Framework.InlineSnapshotTesting" Version="6.0.32" />
     <PackageReference Include="Meziantou.Framework.TemporaryDirectory" Version="3.0.22" />
-    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>
