@@ -11,6 +11,6 @@
   <ItemGroup>
     <PackageReference Include="Meziantou.Framework.FullPath" Version="3.0.24" />
     <PackageReference Include="Meziantou.Framework.StronglyTypedId" Version="3.0.15" />
-    <PackageReference Include="Meziantou.Framework.MediaTags" Version="2.1.15" />
+    <PackageReference Include="Meziantou.Framework.MediaTags" Version="2.1.16" />
   </ItemGroup>
 </Project>
