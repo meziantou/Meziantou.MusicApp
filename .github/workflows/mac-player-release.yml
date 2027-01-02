@@ -140,12 +140,12 @@ jobs:
           retention-days: 1
 
       - name: Create GitHub release
-        uses: softprops/action-gh-release@v3.0.6
-        with:
-          tag_name: ${{ env.RELEASE_TAG }}
-          target_commitish: ${{ github.sha }}
-          name: Meziantou Music for macOS ${{ env.RELEASE_TAG }}
-          body: |
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TARGET: ${{ github.sha }}
+          RELEASE_TITLE: Meziantou Music for macOS ${{ env.RELEASE_TAG }}
+          RELEASE_BODY: |
             Native macOS player for the Meziantou Music Server (macOS 15 or later).
 
             ## Installation
@@ -158,6 +158,26 @@ jobs:
                open "/Applications/${{ env.APP_NAME }}.app"
                ```
                Alternatively, double-click the included **`Open-${{ env.ARCHIVE_NAME }}.command`** script — it removes the quarantine flag and launches the app automatically.
-          generate_release_notes: true
-          prerelease: ${{ env.RELEASE_PRERELEASE }}
-          files: Meziantou.MusicApp.MacPlayer/dist/*
+        run: |
+          set -euo pipefail
+
+          GENERATED_NOTES="$(gh api "repos/$GH_REPO/releases/generate-notes" -f tag_name="$RELEASE_TAG" -f target_commitish="$RELEASE_TARGET" --jq .body)"
+          NOTES_PATH="$RUNNER_TEMP/release-notes.md"
+          NOTES="$RELEASE_BODY"$'\n\n'"$GENERATED_NOTES"
+          # GitHub rejects release notes longer than 125000 characters
+          printf '%s' "${NOTES:0:124999}" > "$NOTES_PATH"
+
+          RELEASE_ARGS=(--title "$RELEASE_TITLE" --notes-file "$NOTES_PATH" --prerelease="$RELEASE_PRERELEASE")
+
+          if CURRENT_TARGET="$(gh release view "$RELEASE_TAG" --json targetCommitish --jq .targetCommitish)"; then
+            # Resending an unchanged target can require the "workflows" permission
+            if [ "$CURRENT_TARGET" != "$RELEASE_TARGET" ]; then
+              RELEASE_ARGS+=(--target "$RELEASE_TARGET")
+            fi
+
+            # --draft=false publishes the draft left by an interrupted run
+            gh release upload "$RELEASE_TAG" dist/* --clobber
+            gh release edit "$RELEASE_TAG" "${RELEASE_ARGS[@]}" --draft=false
+          else
+            gh release create "$RELEASE_TAG" dist/* "${RELEASE_ARGS[@]}" --target "$RELEASE_TARGET"
+          fi
